@@ -288,6 +288,7 @@ defmodule Phoenix.LiveView.Async do
         try do
           result = func.()
           Channel.report_async_result(ref, async_kind, ref, cid, key, {:ok, result})
+          Process.unlink(lv_pid)
         catch
           catch_kind, reason ->
             Process.unlink(lv_pid)
